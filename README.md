@@ -70,6 +70,29 @@ codex plugin marketplace add https://github.com/olivier-drieux/adonis-fullstack-
 
 Puis `/plugins`, sélectionner `adonis-fullstack-doctrine` et installer.
 
+### OpenCode / T3 Code
+
+OpenCode ne scanne pas le cache des plugins Claude Code. Exposer le skill dans son dossier global :
+
+```bash
+mkdir -p ~/.config/opencode/skills
+ln -sfn /chemin/vers/adonis-fullstack-doctrine/plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine \
+  ~/.config/opencode/skills/adonis-fullstack-doctrine
+```
+
+Ou déclarer le dossier source dans `~/.config/opencode/opencode.json` :
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "/chemin/vers/adonis-fullstack-doctrine/plugins/adonis-fullstack-doctrine/skills"
+  ]
+}
+```
+
+Le skill apparaît ensuite dans une nouvelle session T3 Code. La session en cours ne recharge pas sa liste de skills à chaud.
+
 ### Utilisation directe
 
 Le skill est un dossier autonome :
