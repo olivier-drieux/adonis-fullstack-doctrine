@@ -53,6 +53,8 @@ Le mobile n'est jamais imposé : `apps/mobile` n'existe que pour `web-mobile`.
 | Tests DB | SQLite + MariaDB | MariaDB | SQLite + MariaDB |
 | Méthode | moteur fail-closed | DEC + leçons | moteur + DEC + leçons |
 
+La répartition des doctrines entre `ai-toolkit`, ce dépôt et Olau est décrite dans [DOCTRINES.md](DOCTRINES.md).
+
 ## Installation
 
 ### Claude Code
@@ -131,9 +133,43 @@ node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/
 Vérifier la doctrine :
 
 ```bash
-pnpm doctrine:test
-pnpm doctrine:check
+pnpm check
 ```
+
+Ce gate exécute les tests de doctrine, du doctor et des scénarios, l'index, les liens locaux, les versions et les templates.
+
+## Outils
+
+### Doctor
+
+Audit d'un projet contre la doctrine :
+
+```bash
+node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/doctor.mjs \
+  --path /chemin/du/projet \
+  --profile web-mobile \
+  --format markdown
+```
+
+Le doctor sort un rapport par `rule id` : conformes, avertissements, échecs, exceptions. Un écart accepté se déclare dans `.doctrine-exceptions.json` à la racine du projet.
+
+### Templates
+
+```text
+templates/web/          AdonisJS + Inertia + Tamagui web
+templates/web-mobile/   le template web + Expo/React Native
+templates/ops/          checklist pré-pilote
+```
+
+Les templates sont des squelettes de fichiers clés, pas des applications complètes. `pnpm templates:check` vérifie qu'ils passent le doctor.
+
+### Hook pre-push
+
+```bash
+pnpm hooks:install
+```
+
+Configure `core.hooksPath=.githooks` ; le pre-push exécute `pnpm check`.
 
 ## Apprentissage
 
@@ -153,6 +189,15 @@ L'agent **propose**, il ne pousse jamais sans accord. La commande `/doctrine-lea
 ```text
 .
 ├── .claude-plugin/marketplace.json
+├── .githooks/pre-push
+├── DOCTRINES.md
+├── templates/
+│   ├── web/
+│   ├── web-mobile/
+│   └── ops/PILOT-READINESS.md
+├── scripts/
+│   ├── template-check.mjs
+│   └── install-hooks.mjs
 ├── plugins/adonis-fullstack-doctrine/
 │   ├── .claude-plugin/plugin.json
 │   ├── .codex-plugin/plugin.json
@@ -165,9 +210,14 @@ L'agent **propose**, il ne pousse jamais sans accord. La commande `/doctrine-lea
 │       ├── rules/manifest.json
 │       ├── rules/manifest-index.json
 │       ├── scripts/
+│       │   ├── doctor.mjs
+│       │   ├── resolve-doctrine.mjs
+│       │   ├── read-reference.mjs
+│       │   └── *.test.mjs
 │       ├── references/
 │       ├── decisions/
 │       ├── lessons/
+│       ├── exceptions.md
 │       ├── EVALUATION.md
 │       ├── REVIEWING.md
 │       └── MAINTENANCE.md

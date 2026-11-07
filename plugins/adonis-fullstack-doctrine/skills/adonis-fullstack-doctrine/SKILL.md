@@ -7,7 +7,7 @@ description: >-
   Tuyau, TanStack Query and TanStack Form, authentication, testing, operations, and
   doctrine learning. Ask exactly one override question on a hard blocker.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # AdonisJS Fullstack Doctrine
@@ -61,7 +61,7 @@ Classer chaque route par rôle, jamais par préfixe :
 5. **load-references-lazily** — lire chaque fichier ou sous-titre **seulement** quand on arrive à cette partie de l'implémentation. Annoncer la référence chargée.
 6. **detect-conflicts** — comparer la demande, les conventions du dépôt et les règles applicables. Un `hard_blocker` non respecté arrête.
 7. **ask-one-override-question** — citer l'id, poser une question courte, attendre. Ne pas implémenter le chemin divergent avant accord explicite.
-8. **implement-and-verify** — coder, puis exécuter le gate générique et les tests de la tranche.
+8. **implement-and-verify** — coder, puis exécuter le gate générique et les tests de la tranche. Si le doctor est disponible, lancer `node scripts/doctor.mjs --path <projet> --profile <profil>`.
 9. **learn** — si une correction change une règle ou révèle une erreur répétée, proposer une leçon ou une décision. Ne jamais pousser sans accord.
 
 ```bash
@@ -119,6 +119,9 @@ L'agent propose ; il ne pousse jamais en silence. Voir [patterns/doctrine-learni
 - **Exploitation** : `operations.md`
 - **Protection des données** : `data-protection.md`
 - **Patterns** : `patterns/crud-web.md`, `patterns/api-resource.md`, `patterns/auth-flow.md`, `patterns/mobile-screen.md`, `patterns/background-job.md`, `patterns/doctrine-learning.md`
+- **Exceptions** : `exceptions.md` (écarts acceptés, projet par projet)
+- **Doctor** : `scripts/doctor.mjs` (`--path <projet> --profile web|web-mobile|api-only`)
+- **Templates** : `templates/` à la racine du dépôt
 
 ## Decisions and Lessons
 
@@ -135,6 +138,7 @@ L'agent propose ; il ne pousse jamais en silence. Voir [patterns/doctrine-learni
 - `lessons/formulaires/server-errors.md`
 - `lessons/performance/flashlist-keys.md`
 - `lessons/securite/no-pii-in-logs.md`
+- `exceptions.md` (registre des écarts acceptés)
 
 ## Guardrails
 

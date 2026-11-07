@@ -1,6 +1,6 @@
 {
   "name": "adonis-fullstack-doctrine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,9 +8,14 @@
   },
   "scripts": {
     "doctrine:resolve": "node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/resolve-doctrine.mjs",
-    "doctrine:test": "node --test plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/doctrine.test.mjs",
+    "doctrine:doctor": "node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/doctor.mjs",
+    "doctrine:test": "node --test plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/doctrine.test.mjs plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/doctor.test.mjs plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/evaluation.test.mjs",
     "doctrine:check": "node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/generate-indexes.mjs --check",
     "doctrine:write": "node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/generate-indexes.mjs --write",
-    "check": "node --test plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/doctrine.test.mjs && node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/generate-indexes.mjs --check"
+    "doctrine:links": "node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/check-links.mjs",
+    "doctrine:versions": "node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/check-versions.mjs",
+    "templates:check": "node scripts/template-check.mjs",
+    "hooks:install": "node scripts/install-hooks.mjs",
+    "check": "pnpm doctrine:test && pnpm doctrine:check && pnpm doctrine:links && pnpm doctrine:versions && pnpm templates:check"
   }
 }

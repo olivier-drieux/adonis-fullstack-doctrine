@@ -13,6 +13,8 @@ Ce dépôt contient une doctrine exécutable pour les projets AdonisJS 7 + Inert
 - Toute règle ajoutée, retirée ou modifiée doit avoir une entrée dans `decisions/` ou `lessons/` et une référence dans `rules/manifest.json`.
 - Toute modification du manifeste exige `pnpm doctrine:write` puis `pnpm doctrine:check`.
 - Toute modification de comportement exige `pnpm doctrine:test`.
+- Le gate complet est `pnpm check` : tests, index, liens, versions et templates.
+- `pnpm hooks:install` configure le pre-push local.
 - Toute modification du plugin exige une montée de version dans `plugins/adonis-fullstack-doctrine/.claude-plugin/plugin.json` et `.codex-plugin/plugin.json`, une entrée dans le `CHANGELOG.md` du plugin et dans le `CHANGELOG.md` racine, dans le même commit.
 - Ne jamais renommer un identifiant de règle sans décision majeure : les projets peuvent le citer.
 - Ne jamais ajouter un secret, une donnée personnelle réelle ou un exemple de production.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 — 2026-11-07
+
+### Added
+
+- Doctrine doctor : audit d'un projet contre les règles, sortie par `rule id`, exceptions documentées.
+- Évaluation exécutable des cinq scénarios.
+- Vérifications des liens locaux et des versions.
+- Templates `web` et `web-mobile` validés par le doctor.
+- Checklist pré-pilote.
+- `DOCTRINES.md` et registre `exceptions.md`.
+- Hook pre-push.
+
 ## 0.1.0 — 2026-11-07
 
 ### Added

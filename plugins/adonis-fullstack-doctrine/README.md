@@ -48,6 +48,28 @@ node scripts/read-reference.mjs forms.md#mobile
 
 La commande `/doctrine-learn` consigne une correction en leçon ou décision et prépare une PR.
 
+## Doctor et templates
+
+Auditer un projet :
+
+```bash
+node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/doctor.mjs \
+  --path /chemin/du/projet \
+  --profile web-mobile
+```
+
+Le doctor sort un rapport par `rule id` et lit les exceptions `.doctrine-exceptions.json` du projet.
+
+Templates copiables :
+
+```text
+templates/web/          AdonisJS + Inertia + Tamagui web
+templates/web-mobile/   le template web + Expo/React Native
+templates/ops/          checklist pré-pilote
+```
+
+`pnpm templates:check` vérifie qu'ils passent le doctor.
+
 ## Agents
 
 - `doctrine-reviewer` : revue read-only du diff contre la doctrine.
@@ -68,6 +90,7 @@ plugins/adonis-fullstack-doctrine/
     ├── references/
     ├── decisions/
     ├── lessons/
+    ├── exceptions.md
     ├── EVALUATION.md
     ├── REVIEWING.md
     └── MAINTENANCE.md

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 — 2026-11-07
+
+### Added
+
+- `doctor.mjs` : audit d'un projet contre la doctrine, avec exceptions `.doctrine-exceptions.json`.
+- Tests d'évaluation exécutables pour les cinq scénarios.
+- Vérification des liens locaux et de la cohérence des versions.
+- Templates `web` et `web-mobile`, avec contrôle automatique par le doctor.
+- Checklist pré-pilote réutilisable.
+- Registre `exceptions.md` et index `DOCTRINES.md`.
+- Hook pre-push et script d'installation.
+
 ## 0.1.0 — 2026-11-07
 
 ### Added
