@@ -28,7 +28,13 @@ Interdits : WebView embarquée, Capacitor, Cordova, Ionic, Tauri Mobile, Flutter
 
 ## API client
 
-Un seul module, un seul `QueryClient`.
+Trois niveaux distincts :
+
+| Niveau | Rôle | Règle |
+| --- | --- | --- |
+| Transport | `createOlauClient` ou `createTuyau` | un seul (`hb.api-client-single`) |
+| Cache | `QueryClient` | un seul, à la racine (`hb.api-client-single`) |
+| Façade | `createTuyauReactQueryClient` | une seule, partagée (`ed.api-facade-single`) |
 
 ```ts
 // apps/mobile/src/api/client.ts
@@ -62,7 +68,8 @@ export const api = createTuyauReactQueryClient({
 
 - Le token est injecté dans `beforeRequest`.
 - Un 401 déclenche la déconnexion et le nettoyage du cache.
-- Les features importent `api` et `queryClient`, jamais `createTuyau` directement.
+- Les features consomment `api` et `queryClient` via un hook `useApi(client)` ou un contexte.
+- Une façade par feature est une duplication à corriger (`ed.api-facade-single`), pas une violation du hard blocker.
 - Pas de `fetch` ou `axios` pour les endpoints typés.
 
 ## Keyboard

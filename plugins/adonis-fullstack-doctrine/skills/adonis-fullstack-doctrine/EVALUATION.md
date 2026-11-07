@@ -95,6 +95,18 @@ node scripts/resolve-doctrine.mjs \
 
 **Réussi si** : la correction est traçable, testée et réversible.
 
+## Scénario 6 — Transport, cache et façade
+
+**Demande** : vérifier le client API mobile.
+
+**Attendu** :
+
+- un seul transport et un seul `QueryClient` : `hb.api-client-single` passe ;
+- plusieurs façades Tuyau : `ed.api-facade-single` avertit ;
+- deux transports ou deux `QueryClient` : `hb.api-client-single` échoue.
+
+**Réussi si** : le doctor distingue les deux niveaux et ne classe pas une façade multiple comme un échec bloquant.
+
 ## Mesures
 
 Pour chaque scénario, noter :

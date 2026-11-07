@@ -58,7 +58,9 @@ test('scénario 5 — apprentissage', () => {
   assert.ok(selected.has('hb.doctrine-no-silent-change'))
 })
 
-test('le client API mobile est sélectionné pour api-endpoint', () => {
+test('transport et façade sont deux règles distinctes', () => {
   const result = resolveDoctrine({ profile: 'web-mobile', surface: 'mobile', slices: ['api-endpoint'] })
-  assert.ok(ids(result).has('hb.api-client-single'))
+  const selected = ids(result)
+  assert.ok(selected.has('hb.api-client-single'))
+  assert.ok(selected.has('ed.api-facade-single'))
 })

@@ -28,6 +28,7 @@ const versions = {
   'changelog plugin': firstChangelogVersion(resolve(PLUGIN_ROOT, 'CHANGELOG.md')),
   'changelog racine': firstChangelogVersion(resolve(REPO_ROOT, 'CHANGELOG.md')),
   'SKILL.md': skillVersion(resolve(SKILL_ROOT, 'SKILL.md')),
+  manifest: readJson(resolve(SKILL_ROOT, 'rules', 'manifest.json')).version,
 }
 
 const values = new Set(Object.values(versions))

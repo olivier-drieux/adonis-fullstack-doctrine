@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 — 2026-11-07
+
+### Changed
+
+- `hb.api-client-single` vise uniquement le transport HTTP et le `QueryClient`.
+- `mobile.md#api-client` distingue transport, cache et façade.
+
+### Added
+
+- `ed.api-facade-single` : une façade Tuyau partagée, avertissement si plusieurs.
+- Décision `0008-api-client-facades.md`.
+- Le doctor rend deux vérifications : `api.transport` et `api.facade`.
+
 ## 0.2.1 — 2026-11-07
 
 ### Fixed

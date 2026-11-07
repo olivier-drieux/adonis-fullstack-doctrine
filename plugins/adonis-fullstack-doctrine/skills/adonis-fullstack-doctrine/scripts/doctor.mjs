@@ -350,19 +350,32 @@ export function runDoctor({ root, profile = 'web-mobile' }) {
       countMatches(mobileSrc, /new QueryClient\s*\(/g, { skipTests: true }) +
       countMatches(mobileApp, /new QueryClient\s*\(/g, { skipTests: true })
     const transportOk = transports === 1 && queryClients <= 1
+    checks.push(
+      check(
+        'api.transport',
+        'hb.api-client-single',
+        transportOk ? 'pass' : 'fail',
+        transportOk
+          ? `Un transport et ${queryClients} QueryClient(s).`
+          : `${transports} transport(s) et ${queryClients} QueryClient(s).`,
+        'apps/mobile/src, apps/mobile/app',
+        'Garder un seul transport HTTP et un seul QueryClient.',
+      ),
+    )
+
     const facadeOk = facades <= 1
     checks.push(
       check(
-        'api.client',
-        'hb.api-client-single',
-        transportOk ? (facadeOk ? 'pass' : 'warn') : 'fail',
-        transportOk
-          ? facadeOk
-            ? 'Un transport, un cache et une façade Tuyau.'
-            : `Un transport et un cache, mais ${facades} façades Tuyau.`
-          : `${transports} transport(s) et ${queryClients} QueryClient(s).`,
-        'apps/mobile/src',
-        'Garder un seul createOlauClient et un seul QueryClient ; préférer une façade useApi partagée.',
+        'api.facade',
+        'ed.api-facade-single',
+        facadeOk ? 'pass' : 'warn',
+        facades === 0
+          ? 'Aucune façade Tuyau détectée.'
+          : facadeOk
+            ? 'Une façade Tuyau partagée.'
+            : `${facades} façades Tuyau recréées par feature.`,
+        'apps/mobile/src, apps/mobile/app',
+        'Créer la façade une fois et la partager via useApi(client) ou un contexte.',
       ),
     )
   }

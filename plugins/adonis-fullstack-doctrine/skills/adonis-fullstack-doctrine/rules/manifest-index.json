@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.3.0",
   "profiles": [
     "web",
     "web-mobile",
@@ -363,7 +363,23 @@
         "api-endpoint"
       ],
       "always": false,
-      "title": "Un client Tuyau et un QueryClient uniques côté mobile",
+      "title": "Un transport HTTP et un QueryClient uniques côté mobile",
+      "reference": "mobile.md#api-client"
+    },
+    {
+      "id": "ed.api-facade-single",
+      "level": "enforced_default",
+      "profiles": [
+        "web-mobile"
+      ],
+      "surfaces": [
+        "mobile"
+      ],
+      "slices": [
+        "api-endpoint"
+      ],
+      "always": false,
+      "title": "Une façade Tuyau partagée côté mobile",
       "reference": "mobile.md#api-client"
     },
     {

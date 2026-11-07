@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 — 2026-11-07
+
+### Changed
+
+- `hb.api-client-single` ne vise plus que le transport et le cache ; la façade devient `ed.api-facade-single`.
+
+### Added
+
+- Décision `0008-api-client-facades.md`.
+- Doctor : deux vérifications distinctes pour le transport et la façade.
+
 ## 0.2.1 — 2026-11-07
 
 ### Fixed

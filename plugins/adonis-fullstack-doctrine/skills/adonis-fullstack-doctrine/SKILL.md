@@ -7,7 +7,7 @@ description: >-
   Tuyau, TanStack Query and TanStack Form, authentication, testing, operations, and
   doctrine learning. Ask exactly one override question on a hard blocker.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # AdonisJS Fullstack Doctrine
@@ -132,6 +132,7 @@ L'agent propose ; il ne pousse jamais en silence. Voir [patterns/doctrine-learni
 - `decisions/0005-redis-queue.md`
 - `decisions/0006-six-surfaces.md`
 - `decisions/0007-doctrine-learning.md`
+- `decisions/0008-api-client-facades.md`
 - `lessons/inbox.md`
 - `lessons/outillage/api-client-freshness.md`
 - `lessons/interfaces/tamagui-single-instance.md`

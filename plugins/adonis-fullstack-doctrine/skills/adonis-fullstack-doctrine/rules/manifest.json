@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.3.0",
   "profiles": {
     "web": "AdonisJS 7 + Inertia 3 + React 19 + Tamagui web, sans application mobile.",
     "web-mobile": "Profil web complété par Expo/React Native, UI Tamagui partagée et authentification mobile.",
@@ -261,9 +261,20 @@
       "profiles": ["web-mobile"],
       "surfaces": ["mobile"],
       "slices": ["api-endpoint"],
-      "title": "Un client Tuyau et un QueryClient uniques côté mobile",
-      "rule": "Un module api.ts unique crée le client Tuyau avec injection du token dans beforeRequest. Un seul QueryClient est fourni à la racine d'Expo Router. Les features consomment ce client ; elles ne recréent ni client ni cache.",
-      "rationale": "Plusieurs clients et caches produisent des incohérences d'auth, de retry et d'invalidation difficiles à tracer.",
+      "title": "Un transport HTTP et un QueryClient uniques côté mobile",
+      "rule": "Un seul transport est créé (createOlauClient ou createTuyau), avec injection du token dans beforeRequest. Un seul QueryClient est fourni à la racine d'Expo Router. Aucun second transport ni second cache, y compris dans les hooks, les écrans ou les fichiers de smoke.",
+      "rationale": "Plusieurs transports ou caches produisent des incohérences d'auth, de retry et d'invalidation difficiles à tracer.",
+      "reference": "mobile.md#api-client"
+    },
+    {
+      "id": "ed.api-facade-single",
+      "level": "enforced_default",
+      "profiles": ["web-mobile"],
+      "surfaces": ["mobile"],
+      "slices": ["api-endpoint"],
+      "title": "Une façade Tuyau partagée côté mobile",
+      "rule": "Créer la façade Tuyau (createTuyauReactQueryClient) une seule fois et la partager via un hook useApi(client) ou un contexte. Les features ne recréent pas la façade ; elles consomment celle du module api. Une façade par feature est une duplication à corriger, pas une faille de cache.",
+      "rationale": "La façade est sans état propre quand elle partage le transport et le QueryClient ; sa duplication disperse les options, les retries et les messages d'erreur.",
       "reference": "mobile.md#api-client"
     },
     {

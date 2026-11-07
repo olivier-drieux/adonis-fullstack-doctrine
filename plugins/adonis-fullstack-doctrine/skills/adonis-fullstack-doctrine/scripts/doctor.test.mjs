@@ -79,7 +79,8 @@ test('un projet conforme passe les contrôles bloquants', () => {
     assert.equal(result.summary.fail, 0, JSON.stringify(result.checks.filter((c) => c.status === 'fail'), null, 2))
     assert.equal(result.checks.find((c) => c.id === 'stack.layout').status, 'pass')
     assert.equal(result.checks.find((c) => c.id === 'forms.mobile').status, 'pass')
-    assert.equal(result.checks.find((c) => c.id === 'api.client').status, 'pass')
+    assert.equal(result.checks.find((c) => c.id === 'api.transport').status, 'pass')
+    assert.equal(result.checks.find((c) => c.id === 'api.facade').status, 'pass')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
@@ -126,7 +127,8 @@ test('les tests ne comptent pas comme transports ou caches', () => {
       'const client = createOlauClient({})\nconst queryClient = new QueryClient({})\n',
     )
     const result = runDoctor({ root, profile: 'web-mobile' })
-    assert.equal(result.checks.find((c) => c.id === 'api.client').status, 'pass')
+    assert.equal(result.checks.find((c) => c.id === 'api.transport').status, 'pass')
+    assert.equal(result.checks.find((c) => c.id === 'api.facade').status, 'pass')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
@@ -138,12 +140,12 @@ test('deux transports échouent, plusieurs façades avertissent', () => {
     compliant(root)
     write(root, 'apps/mobile/src/auth/client.ts', 'const second = createOlauClient({})\n')
     const result = runDoctor({ root, profile: 'web-mobile' })
-    assert.equal(result.checks.find((c) => c.id === 'api.client').status, 'fail')
+    assert.equal(result.checks.find((c) => c.id === 'api.transport').status, 'fail')
 
     rmSync(join(root, 'apps/mobile/src/auth/client.ts'))
     write(root, 'apps/mobile/src/features/projects.ts', 'const facade = createTuyauReactQueryClient({ client })\n')
     const facades = runDoctor({ root, profile: 'web-mobile' })
-    assert.equal(facades.checks.find((c) => c.id === 'api.client').status, 'warn')
+    assert.equal(facades.checks.find((c) => c.id === 'api.facade').status, 'warn')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
