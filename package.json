@@ -1,0 +1,16 @@
+{
+  "name": "adonis-fullstack-doctrine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "doctrine:resolve": "node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/resolve-doctrine.mjs",
+    "doctrine:test": "node --test plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/doctrine.test.mjs",
+    "doctrine:check": "node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/generate-indexes.mjs --check",
+    "doctrine:write": "node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/generate-indexes.mjs --write",
+    "check": "node --test plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/doctrine.test.mjs && node plugins/adonis-fullstack-doctrine/skills/adonis-fullstack-doctrine/scripts/generate-indexes.mjs --check"
+  }
+}
