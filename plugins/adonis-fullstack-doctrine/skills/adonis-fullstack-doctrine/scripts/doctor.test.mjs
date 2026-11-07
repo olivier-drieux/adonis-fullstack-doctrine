@@ -116,6 +116,22 @@ test('une queue database échoue, puis devient une exception', () => {
   }
 })
 
+test('les tests ne comptent pas comme transports ou caches', () => {
+  const root = createProject()
+  try {
+    compliant(root)
+    write(
+      root,
+      'apps/mobile/src/api/client.test.ts',
+      'const client = createOlauClient({})\nconst queryClient = new QueryClient({})\n',
+    )
+    const result = runDoctor({ root, profile: 'web-mobile' })
+    assert.equal(result.checks.find((c) => c.id === 'api.client').status, 'pass')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test('deux transports échouent, plusieurs façades avertissent', () => {
   const root = createProject()
   try {

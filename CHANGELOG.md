@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-11-07
+
+### Fixed
+
+- Doctor : comptage des transports et caches hors tests, smoke et fixtures ; prise en compte du dossier `app/` mobile.
+- Template mobile : un seul `QueryClient`, partagé avec le client API.
+
 ## 0.2.0 — 2026-11-07
 
 ### Added

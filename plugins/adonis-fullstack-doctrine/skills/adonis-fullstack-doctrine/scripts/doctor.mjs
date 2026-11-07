@@ -70,10 +70,18 @@ function filesMatching(directory, pattern) {
     .filter((file) => pattern.test(readText(file)))
 }
 
-function countMatches(directory, pattern) {
+function isTestFile(file) {
+  return (
+    /(?:^|[\\/])(?:__tests__|tests?|fixtures?|smoke)[\\/]/.test(file) ||
+    /\.(?:test|spec)\.(?:ts|tsx|js|jsx|mjs|cjs)$/.test(file)
+  )
+}
+
+function countMatches(directory, pattern, { skipTests = false } = {}) {
   let count = 0
   for (const file of walk(directory)) {
     if (!SOURCE_EXT.test(file)) continue
+    if (skipTests && isTestFile(file)) continue
     const content = readText(file)
     const matches = content.match(pattern)
     if (matches) count += matches.length
@@ -294,6 +302,7 @@ export function runDoctor({ root, profile = 'web-mobile' }) {
 
   const domainFiles = ui
     ? walk(join(ui, 'src')).filter((file) => {
+        if (isTestFile(file)) return false
         const parts = relative(join(ui, 'src'), file).split(/[\\/]/)
         return parts.some((part) => DOMAIN_DIRS.has(part)) && /\.(?:tsx|ts)$/.test(file)
       })
@@ -329,9 +338,17 @@ export function runDoctor({ root, profile = 'web-mobile' }) {
   // API client
   if (profile === 'web-mobile' && mobile) {
     const mobileSrc = join(mobile, 'src')
-    const transports = countMatches(mobileSrc, /(?:createOlauClient|createTuyau)\s*\(/g)
-    const facades = countMatches(mobileSrc, /createTuyauReactQueryClient\s*\(/g)
-    const queryClients = countMatches(mobileSrc, /new QueryClient\s*\(/g)
+    const mobileApp = join(mobile, 'app')
+    const transportPattern = /(?:createOlauClient|createTuyau)\s*\(/g
+    const transports =
+      countMatches(mobileSrc, transportPattern, { skipTests: true }) +
+      countMatches(mobileApp, transportPattern, { skipTests: true })
+    const facades =
+      countMatches(mobileSrc, /createTuyauReactQueryClient\s*\(/g, { skipTests: true }) +
+      countMatches(mobileApp, /createTuyauReactQueryClient\s*\(/g, { skipTests: true })
+    const queryClients =
+      countMatches(mobileSrc, /new QueryClient\s*\(/g, { skipTests: true }) +
+      countMatches(mobileApp, /new QueryClient\s*\(/g, { skipTests: true })
     const transportOk = transports === 1 && queryClients <= 1
     const facadeOk = facades <= 1
     checks.push(

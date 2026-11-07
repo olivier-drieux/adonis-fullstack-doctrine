@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 — 2026-11-07
+
+### Fixed
+
+- Le doctor ignore les fichiers de test, de smoke et de fixtures dans le comptage des transports et des caches.
+- Le doctor compte le `QueryClient` du dossier `app/` mobile et exclut les tests de la frontière UI.
+- Le template mobile partage le `queryClient` du client au lieu d'en créer un second.
+
 ## 0.2.0 — 2026-11-07
 
 ### Added
